@@ -1,0 +1,10 @@
+{
+  "id": "codex-reader",
+  "name": "Codex Reader",
+  "version": "1.8.0",
+  "minAppVersion": "1.14.4",
+  "description": "阅读 Zotero 论文 PDF、推文和网页快照，划选翻译，在侧栏与 Codex 对话并编辑 Markdown 笔记。",
+  "author": "LucioSunj",
+  "authorUrl": "https://github.com/LucioSunj",
+  "isDesktopOnly": true
+}

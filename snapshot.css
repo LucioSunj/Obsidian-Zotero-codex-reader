@@ -1,0 +1,289 @@
+/* Text and static artwork inside the Obsidian workspace, no page styles. */
+.workspace-leaf-content[data-type='codex-reader-snapshot'] > .cr-snap-view {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  background: var(--background-primary);
+  container-type: inline-size;
+}
+.cr-snap-bar,
+.cr-snap-provider,
+.cr-snap-byline,
+.cr-snap-byline a,
+.cr-snap-view .cr-btn {
+  display: flex;
+  align-items: center;
+}
+.cr-snap-bar {
+  position: relative;
+  flex: none;
+  padding: 7px 16px;
+  gap: 4px;
+  border-bottom: 1px solid var(--cr-line);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.cr-snap-provider {
+  gap: 8px;
+  font-weight: 550;
+  color: var(--cr-accent);
+  margin-right: auto;
+}
+.cr-snap-provider > span:last-child {
+  padding-left: 9px;
+  border-left: 1px solid var(--cr-line);
+  color: var(--text-normal);
+}
+.cr-snap-progress {
+  pointer-events: none;
+  position: absolute;
+  inset: auto auto -1px 0;
+  height: 2px;
+  background: var(--cr-accent);
+}
+.cr-snap-percent {
+  font-variant-numeric: tabular-nums;
+  margin-right: 8px;
+}
+.cr-snap-view button.cr-btn {
+  height: 30px;
+  min-width: 30px;
+  padding: 4px 7px;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  font-weight: 500;
+  border: none;
+  color: var(--text-muted);
+  border-radius: 7px;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+.cr-snap-view button.cr-btn[hidden] {
+  display: none;
+}
+.cr-snap-view button.cr-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+.cr-snap-view button.cr-snap-notes {
+  background: var(--cr-soft);
+  color: var(--cr-accent);
+  margin-left: 5px;
+  padding-inline: 10px;
+}
+.cr-snap-view button.cr-snap-notes:hover {
+  color: var(--cr-accent-on);
+  background: var(--cr-accent);
+}
+.cr-snap-viewport {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable both-edges;
+  outline: none;
+}
+.cr-snap-content {
+  width: min(100%, 850px);
+  padding: clamp(24px, 5cqw, 58px) clamp(23px, 6cqw, 59px) 18vh;
+  margin-inline: auto;
+  color: var(--text-normal);
+  font: 400 var(--cr-article-size, 18px)/1.75 var(--font-text);
+  -webkit-user-select: text;
+  user-select: text;
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+.cr-snap-head {
+  margin: 0 0 1.7em;
+}
+.cr-snap-head h1 {
+  font-family: var(--font-interface);
+  font-size: clamp(26px, 5.4cqw, 40px);
+  letter-spacing: -0.031em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+  margin: 0;
+}
+.cr-snap-byline {
+  flex-wrap: wrap;
+  column-gap: 14px;
+  row-gap: 4px;
+  margin-top: 14px;
+  font: 400 14px/1.5 var(--font-interface);
+  color: var(--text-muted);
+}
+.cr-snap-byline strong {
+  font-weight: 540;
+  color: var(--text-normal);
+}
+.cr-snap-byline a {
+  gap: 2px;
+  margin-left: auto;
+  font-size: 13px;
+}
+.cr-snap-content .cr-snap-block {
+  position: relative;
+  margin: 0 0 1.1em;
+  white-space: pre-wrap;
+}
+.cr-snap-content .cr-snap-block::before {
+  content: attr(data-cr-paragraph);
+  position: absolute;
+  inset: 0.5em calc(100% + 12px) auto auto;
+  font: 400 11px/1.6 var(--font-interface);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+  opacity: 0;
+  pointer-events: none;
+}
+.cr-snap-block:is(:hover, .is-jump)::before {
+  opacity: 1;
+}
+.cr-snap-content :is(h2, h3).cr-snap-block {
+  font-family: var(--font-interface);
+  font-weight: 650;
+  font-size: 1.36em;
+  line-height: 1.38;
+  margin: 1.85em 0 0.65em;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.cr-snap-content h3.cr-snap-block {
+  font-size: 1.12em;
+}
+.cr-snap-content :is(a, a:visited) {
+  color: var(--cr-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, var(--cr-accent) 45%, transparent);
+  cursor: pointer;
+}
+.cr-snap-content a:hover {
+  text-decoration-color: currentColor;
+}
+.cr-snap-content .cr-snap-item {
+  display: list-item;
+  margin-left: 1.25em;
+  list-style-type: disc;
+}
+.cr-snap-content blockquote {
+  padding-left: 1em;
+  border-left: 3px solid var(--cr-accent);
+  color: var(--text-muted);
+}
+.cr-snap-content :is(pre, code) {
+  font: 0.88em/1.65 var(--font-monospace);
+  background: var(--background-secondary);
+  border-radius: 6px;
+  padding: 0.08em 0.24em;
+}
+.cr-snap-content pre {
+  padding: 1em 1.2em;
+}
+.cr-snap-figure {
+  margin: 1.6em 0;
+}
+.cr-snap-figure img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+.cr-snap-figure figcaption {
+  text-align: center;
+  margin-top: 9px;
+  color: var(--text-muted);
+  font: 400 13px/1.55 var(--font-interface);
+}
+.cr-snap-figure figcaption a {
+  margin-left: 12px;
+}
+.modal.cr-snap-zoom {
+  width: min(94vw, 1660px);
+  max-width: 94vw;
+  max-height: 94vh;
+}
+.cr-snap-zoom img {
+  display: block;
+  max-width: 100%;
+  max-height: 80vh;
+  margin: auto;
+  cursor: zoom-out;
+}
+.cr-snap-status {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+  color: var(--text-muted);
+  gap: 10px;
+  padding: 28px;
+}
+.cr-snap-status strong {
+  font-size: 1.15em;
+  color: var(--text-normal);
+}
+.cr-snap-status .cr-btn {
+  color: var(--cr-accent);
+  background: var(--cr-soft);
+}
+@keyframes cr-snap-jump {
+  from {
+    background: color-mix(in srgb, var(--cr-accent) 18%, transparent);
+  }
+  to {
+    background: transparent;
+  }
+}
+.cr-snap-content .cr-snap-block.is-jump {
+  animation: cr-snap-jump 2.4s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cr-snap-content .cr-snap-block.is-jump {
+    animation: none;
+  }
+}
+@container (max-width:550px) {
+  .cr-snap-provider span:nth-child(2),
+  .cr-snap-toc span:not(.cr-icon) {
+    display: none;
+  }
+  .cr-snap-provider > span:last-child {
+    padding-left: 0;
+    border-left: none;
+  }
+  .cr-snap-bar {
+    padding: 5px 8px;
+    gap: 2px;
+  }
+  .cr-snap-content .cr-snap-block::before {
+    display: none;
+  }
+  .cr-snap-content {
+    padding-inline: 18px;
+  }
+}
+@container (max-width:375px) {
+  .cr-snap-percent,
+  .cr-snap-provider span:last-child,
+  .cr-snap-notes span:not(.cr-icon) {
+    display: none;
+  }
+  .cr-snap-view button.cr-btn {
+    min-width: 26px;
+    padding-inline: 5px;
+  }
+}
